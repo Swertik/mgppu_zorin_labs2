@@ -1,0 +1,6 @@
+@HabitsService_HostAddress = http://localhost:5034
+
+GET {{HabitsService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

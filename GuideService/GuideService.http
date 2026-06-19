@@ -1,0 +1,6 @@
+@GuideService_HostAddress = http://localhost:5007
+
+GET {{GuideService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

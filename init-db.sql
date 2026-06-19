@@ -1,0 +1,9 @@
+CREATE DATABASE user_db;
+CREATE DATABASE finance_db;
+CREATE DATABASE guide_db;
+CREATE DATABASE hobby_db;
+CREATE DATABASE goals_db;
+CREATE DATABASE macros_db;
+CREATE DATABASE habits_db;
+CREATE DATABASE calculate_db;
+CREATE DATABASE main_db;

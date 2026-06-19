@@ -1,0 +1,6 @@
+@MacrosService_HostAddress = http://localhost:5271
+
+GET {{MacrosService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
