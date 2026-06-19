@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="ApiGateway/ApiGateway.csproj" />
+  <Project Path="CalculateService/CalculateService.csproj" />
+  <Project Path="FinanceService/FinanceService.csproj" />
+  <Project Path="GoalsService/GoalsService.csproj" />
+  <Project Path="GuideService/GuideService.csproj" />
+  <Project Path="HabitsService/HabitsService.csproj" />
+  <Project Path="HobbyService/HobbyService.csproj" />
+  <Project Path="MacrosService/MacrosService.csproj" />
+  <Project Path="MainService/MainService.csproj" />
+  <Project Path="SharedLibrary/SharedLibrary.csproj" />
+  <Project Path="UserService/UserService.csproj" />
+</Solution>

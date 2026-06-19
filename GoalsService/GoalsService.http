@@ -1,0 +1,6 @@
+@GoalsService_HostAddress = http://localhost:5103
+
+GET {{GoalsService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

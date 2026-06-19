@@ -1,0 +1,121 @@
+version: '3.8'
+name: student_tracker
+
+services:
+  # PostgreSQL Database (Single instance with multiple logical databases for each microservice)
+  postgres:
+    image: postgres:15-alpine
+    container_name: student_tracker_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: rootpassword
+      # Initialization script will create separate databases
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    restart: unless-stopped
+
+  # RabbitMQ Message Broker
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: student_tracker_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"   # AMQP protocol port
+      - "15672:15672" # Management UI port
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+
+
+  apigateway:
+    build:
+      context: .
+      dockerfile: ApiGateway/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - userservice
+      - financeservice
+      - guideservice
+      - hobbyservice
+      - goalsservice
+      - macrosservice
+      - habitsservice
+      - calculateservice
+      - mainservice
+
+  userservice:
+    build:
+      context: .
+      dockerfile: UserService/Dockerfile
+    depends_on:
+      - postgres
+
+  financeservice:
+    build:
+      context: .
+      dockerfile: FinanceService/Dockerfile
+    depends_on:
+      - postgres
+      - rabbitmq
+
+  guideservice:
+    build:
+      context: .
+      dockerfile: GuideService/Dockerfile
+    depends_on:
+      - postgres
+
+  hobbyservice:
+    build:
+      context: .
+      dockerfile: HobbyService/Dockerfile
+    depends_on:
+      - postgres
+      - rabbitmq
+
+  goalsservice:
+    build:
+      context: .
+      dockerfile: GoalsService/Dockerfile
+    depends_on:
+      - postgres
+
+  macrosservice:
+    build:
+      context: .
+      dockerfile: MacrosService/Dockerfile
+    depends_on:
+      - postgres
+
+  habitsservice:
+    build:
+      context: .
+      dockerfile: HabitsService/Dockerfile
+    depends_on:
+      - postgres
+      - rabbitmq
+
+  calculateservice:
+    build:
+      context: .
+      dockerfile: CalculateService/Dockerfile
+    depends_on:
+      - postgres
+
+  mainservice:
+    build:
+      context: .
+      dockerfile: MainService/Dockerfile
+    depends_on:
+      - postgres
+      - rabbitmq
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
